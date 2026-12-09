@@ -1,5 +1,11 @@
-from setuptools import setup
+from setuptools import Distribution, setup
 from setuptools.command.bdist_wheel import bdist_wheel
+
+
+class MagpieDistribution(Distribution):
+    def has_ext_modules(self):
+        # Install the bundled executable in platlib alongside the Python code.
+        return True
 
 
 class MagpieWheel(bdist_wheel):
@@ -10,7 +16,8 @@ class MagpieWheel(bdist_wheel):
         self.root_is_pure = False
 
     def get_tag(self):
-        return "py3", "none", "linux_x86_64"
+        # The static executable has no shared-library dependencies.
+        return "py3", "none", "manylinux_2_17_x86_64"
 
 
-setup(cmdclass={"bdist_wheel": MagpieWheel})
+setup(distclass=MagpieDistribution, cmdclass={"bdist_wheel": MagpieWheel})

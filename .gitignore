@@ -1,0 +1,18 @@
+# Python packaging
+build/
+dist/
+.eggs/
+*.egg
+*.egg-info/
+*.whl
+codexmr-*.tar.gz
+codexmr-*.zip
+/PKG-INFO
+/MANIFEST
+
+# Local Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/

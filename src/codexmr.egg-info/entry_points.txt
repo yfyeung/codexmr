@@ -1,3 +1,0 @@
-[console_scripts]
-codexmr = codexmr.cli:main
-codexmr-ctl = codexmr.cli:control
