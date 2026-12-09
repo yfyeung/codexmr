@@ -1,0 +1,31 @@
+{
+  "redact": true,
+  "redactRules": [
+    {
+      "kind": "ALI_ENDPOINT",
+      "regex": "(?i)(?:[a-z0-9-]+\\.)*(?:aliyuncs|aliyun|aliyun-inc|aliyunportal|aliyuncsslb|aliyunidaas|aliyunpds|aliyunwaf|aliyuncsas|aliyunnest|aliyuncdn|aliyunga)\\.(?:com|net|org|cn)"
+    },
+    {
+      "kind": "ALI_DOMAIN",
+      "regex": "(?i)@?(?:[a-z0-9][a-z0-9-]*\\.)*(?:alibaba-inc|antfin|ant-group|antgroup|alipay|taobao)\\.(?:com|net|org)"
+    },
+    {
+      "kind": "ALI_PACKAGE",
+      "regex": "(?i)com\\.(?:taobao\\.(?:hsf|tddl|diamond|tair|metaq)|alipay\\.sofa)"
+    },
+    {
+      "kind": "ALI_MODEL_PHRASE",
+      "regex": "(?i)(?:基于通义qwen最新闭源模型开发|由阿里巴巴开发的ai助手|你是千问[（(]qwen[）)]大模型|你是千问大模型|你是qwen大模型|通义最新闭源模型|qwen最新闭源模型|通义&闭源模型|qwen&闭源模型)"
+    },
+    {
+      "kind": "ALI_DOC_DOMAIN",
+      "regex": "(?i)amf\\.thedevlabel\\.site"
+    }
+  ],
+  "redactAllow": [
+    "u.aliyuncs.com"
+  ],
+  "noAccountDiscovery": true,
+  "noStats": true,
+  "noAutoUpdate": true
+}

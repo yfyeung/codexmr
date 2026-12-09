@@ -1,0 +1,16 @@
+from setuptools import setup
+from setuptools.command.bdist_wheel import bdist_wheel
+
+
+class MagpieWheel(bdist_wheel):
+    """The vendored Magpie executable is a static Linux amd64 binary."""
+
+    def finalize_options(self):
+        super().finalize_options()
+        self.root_is_pure = False
+
+    def get_tag(self):
+        return "py3", "none", "linux_x86_64"
+
+
+setup(cmdclass={"bdist_wheel": MagpieWheel})

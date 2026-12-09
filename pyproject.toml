@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codexmr"
+version = "1.0.0"
+description = "通过 Magpie 使用全局 Codex"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["aiohttp>=3.12,<4"]
+classifiers = ["Operating System :: POSIX :: Linux", "Programming Language :: Python :: 3 :: Only"]
+
+[project.scripts]
+codexmr = "codexmr.cli:main"
+codexmr-ctl = "codexmr.cli:control"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["codexmr", "codexmr.*"]
+
+[tool.setuptools.package-data]
+codexmr = ["assets/*", "vendor/*"]
