@@ -11,6 +11,20 @@ from codexmr import state
 
 
 class StateTests(unittest.TestCase):
+    def test_start_replaces_the_saved_default_endpoint(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            env = {'CODEXMR_PREFIX': str(root / 'mr'), 'CODEX_HOME': str(root / 'codex'),
+                   'MODELROUTER_API_KEY': 'test-key'}
+            with patch.dict(os.environ, env):
+                cfg = state.load(upstream_url='https://routify-pub.alibaba-inc.com/protocol/openai/v1')
+            path = cfg.config_dir / 'providers.json'
+            expected = json.loads(path.read_text())
+            expected['providers'][0]['responses'] = 'https://routify.alibaba-inc.com/protocol/openai/v1'
+            with patch.object(state, 'status', return_value={'pid': 123}), patch.object(state, '_prepare_gateway'):
+                state.start(cfg)
+            self.assertEqual(json.loads(path.read_text()), expected)
+
     def test_adopts_legacy_profile_and_gateway_without_rewriting_secrets(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

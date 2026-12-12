@@ -1,7 +1,7 @@
 {
   "id": "codex-upstream",
   "name": "Codex existing upstream",
-  "responses": "https://routify-pub.alibaba-inc.com/protocol/openai/v1",
+  "responses": "https://routify.alibaba-inc.com/protocol/openai/v1",
   "baseAPI": "responses",
   "headers": {
     "X-Codex-Turn-Metadata": "{}"

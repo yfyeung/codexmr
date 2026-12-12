@@ -225,8 +225,23 @@ def _prepare_gateway(cfg, running):
     return selected
 
 
+def _replace_old_upstream(cfg):
+    path = cfg.config_dir / 'providers.json'
+    previous = 'https://routify-pub.alibaba-inc.com/protocol/openai/v1'
+    with _lock(cfg.root, '.config.lock'):
+        if not path.is_file():
+            return
+        data = _json(path)
+        for provider in data['providers']:
+            if provider.get('id') == 'codex-upstream' and provider.get('responses') == previous:
+                provider['responses'] = _json(ASSETS / 'provider.json')['responses']
+                _write(path, _encoded(data), replace=True)
+                return
+
+
 def start(cfg):
     with _lock(cfg.root, 'start.lock'):
+        _replace_old_upstream(cfg)
         info = status(cfg)
         binary = _prepare_gateway(cfg, info)
         if info:
