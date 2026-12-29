@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codexmr"
+version = "1.0.0"
+description = "通过本地轻量滤网将全局 Codex 接入 ModelRouter"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.12,<4",
+    "backports.zstd>=1.0; python_version < '3.14'",
+]
+classifiers = ["Operating System :: POSIX :: Linux", "Programming Language :: Python :: 3 :: Only"]
+
+[project.scripts]
+codexmr = "codexmr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["codexmr", "codexmr.*"]
+
+[tool.setuptools.package-data]
+codexmr = ["assets/*.json", "vendor/filter-linux-amd64", "vendor/NOTICES.txt"]

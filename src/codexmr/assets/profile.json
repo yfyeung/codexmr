@@ -1,0 +1,9 @@
+{
+  "model_provider": "magpie_mr",
+  "model": "codex-upstream/gpt-6-astra",
+  "model_reasoning_effort": "max",
+  "service_tier": "fast",
+  "model_context_window": 1000000,
+  "model_auto_compact_token_limit": 900000,
+  "approvals_reviewer": "auto_review"
+}
