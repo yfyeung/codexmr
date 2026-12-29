@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agymr"
+version = "1.0.0"
+description = "Thin, version-decoupled Antigravity CLI (agy) launcher bound to ModelRouter"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+agymr = "agymr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agymr = ["vendor/filter-linux-amd64", "vendor/NOTICES.txt"]
